@@ -1,0 +1,26 @@
+[service]
+name = "search-indexer"
+version = "1.4.2"
+region = "us-east-1"
+enabled = true
+
+[server]
+host = "127.0.0.1"
+port = 8083
+workers = 8
+timeout_ms = 2500
+
+[limits]
+max_batch_size = 500
+max_tokens = 1200
+allowed_formats = ["json", "jsonl", "tsv", "csv", "toml"]
+
+[[pipelines]]
+id = "docs-index"
+schedule = "*/15 * * * *"
+priority = "high"
+
+[[pipelines]]
+id = "catalog-sync"
+schedule = "0 * * * *"
+priority = "medium"

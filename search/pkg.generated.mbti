@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hiroyannnn/mctx/search"
+
+// Values
+pub fn grep_paths(String, Array[String], GrepOptions) -> String
+
+pub fn parse_ranges(String) -> Array[SliceRange]
+
+pub fn parse_ranges_strict(String) -> Array[SliceRange]?
+
+pub fn slice_content(String, String, SliceOptions) -> String
+
+pub fn split_or_terms(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+pub(all) struct GrepOptions {
+  ignore_case : Bool
+  extensions : Array[String]
+  include_all : Bool
+  max_per_file : Int
+  max_tokens : Int
+  max_line : Int
+  files_only : Bool
+}
+pub fn GrepOptions::default() -> Self
+
+pub(all) struct SliceOptions {
+  ranges : Array[SliceRange]
+  max_tokens : Int
+  max_line : Int
+  line_numbers : Bool
+}
+pub fn SliceOptions::default() -> Self
+
+pub(all) struct SliceRange {
+  start_line : Int
+  end_line : Int
+}
+
+// Type aliases
+
+// Traits

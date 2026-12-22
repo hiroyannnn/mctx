@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hiroyannnn/mctx/md"
+
+// Values
+pub fn parse_markdown(String) -> MdDoc
+
+pub fn render_markdown(String, String, MdOptions) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct MdDoc {
+  frontmatter : Array[String]
+  frontmatter_end_line : Int
+  preamble_lines : Array[String]
+  sections : Array[MdSection]
+  total_lines : Int
+  total_tokens : Int
+}
+
+pub(all) struct MdOptions {
+  outline_only : Bool
+  match_queries : Array[String]
+  section_queries : Array[String]
+  frontmatter_only : Bool
+  tables_only : Bool
+  tasks_only : Bool
+  links_only : Bool
+  max_tokens : Int
+  max_line : Int
+  line_numbers : Bool
+}
+pub fn MdOptions::default() -> Self
+
+pub(all) struct MdSection {
+  index : Int
+  level : Int
+  title : String
+  start_line : Int
+  end_line : Int
+  body_lines : Array[String]
+  est_tokens : Int
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,13 @@
+service_id	tier	language	status	port	owner	monthly_cost_usd
+api-gateway	core	go	active	8080	core-infra	420
+auth-worker	core	rust	active	8081	security	380
+billing-sync	product	typescript	active	8082	commerce	290
+search-indexer	product	moonbit	active	8083	discovery	150
+report-batch	internal	python	degraded	8084	analytics	210
+email-relay	core	go	active	8085	messaging	190
+webhook-fanout	product	rust	active	8086	integrations	310
+pdf-renderer	internal	node	paused	8087	docs	95
+asset-optimizer	product	rust	active	8088	media	260
+audit-archiver	core	go	active	8089	security	175
+feature-flags	core	moonbit	active	8090	core-infra	110
+metrics-ingestor	core	rust	active	8091	observability	540

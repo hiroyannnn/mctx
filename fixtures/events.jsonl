@@ -1,0 +1,12 @@
+{"ts":"2026-01-15T00:01:00Z","service":"api-gateway","level":"info","status":200,"latency_ms":18,"region":"us-east-1","meta":{"env":"prod","route":"/v1/items"}}
+{"ts":"2026-01-15T00:01:02Z","service":"auth-worker","level":"info","status":200,"latency_ms":9,"region":"us-east-1","meta":{"env":"prod","route":"/v1/token"}}
+{"ts":"2026-01-15T00:01:05Z","service":"billing-sync","level":"error","status":502,"latency_ms":1420,"region":"eu-west-1","meta":{"env":"prod","route":"/v1/invoices"}}
+{"ts":"2026-01-15T00:01:08Z","service":"search-indexer","level":"info","status":200,"latency_ms":12,"region":"us-east-1","meta":{"env":"prod","route":"/v1/query"}}
+{"ts":"2026-01-15T00:01:12Z","service":"report-batch","level":"warn","status":429,"latency_ms":310,"region":"ap-northeast-1","meta":{"env":"prod","route":"/v1/export"}}
+{"ts":"2026-01-15T00:01:15Z","service":"billing-sync","level":"error","status":504,"latency_ms":2501,"region":"eu-west-1","meta":{"env":"prod","route":"/v1/invoices"}}
+{"ts":"2026-01-15T00:01:18Z","service":"api-gateway","level":"info","status":200,"latency_ms":21,"region":"us-east-1","meta":{"env":"prod","route":"/v1/items"}}
+{"ts":"2026-01-15T00:01:22Z","service":"search-indexer","level":"info","status":200,"latency_ms":11,"region":"us-east-1","meta":{"env":"prod","route":"/v1/query"}}
+{"ts":"2026-01-15T00:01:25Z","service":"auth-worker","level":"error","status":500,"latency_ms":640,"region":"us-east-1","meta":{"env":"prod","route":"/v1/verify"}}
+{"ts":"2026-01-15T00:01:30Z","service":"billing-sync","level":"info","status":200,"latency_ms":95,"region":"eu-west-1","meta":{"env":"prod","route":"/v1/invoices"}}
+{"ts":"2026-01-15T00:01:35Z","service":"feature-flags","level":"info","status":200,"latency_ms":4,"region":"us-east-1","meta":{"env":"prod","route":"/v1/flags"}}
+{"ts":"2026-01-15T00:01:40Z","service":"report-batch","level":"error","status":503,"latency_ms":1980,"region":"ap-northeast-1","meta":{"env":"prod","route":"/v1/export"}}

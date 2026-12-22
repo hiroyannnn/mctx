@@ -1,0 +1,7 @@
+import {
+  "hiroyannnn/mctx" @lib,
+  "hiroyannnn/mctx/sysfs",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")

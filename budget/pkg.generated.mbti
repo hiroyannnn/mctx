@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hiroyannnn/mctx/budget"
+
+// Values
+pub fn check_or_update_hash(String, String, String, Map[String, String], cache_key? : String) -> (String, String?)
+
+pub fn clip_line(String, Int) -> String
+
+pub fn estimate_tokens(String) -> Int
+
+pub fn format_unchanged(String, String, Int, Int) -> String
+
+pub fn load_state_map(String) -> Map[String, String]
+
+pub fn load_state_store(String) -> StateStore
+
+pub fn make_cache_key(String, String) -> String
+
+pub fn save_state_map(String, Map[String, String]) -> Unit
+
+pub fn save_state_store(StateStore) -> Bool
+
+pub fn sha256_bytes(Bytes) -> FixedArray[Byte]
+
+pub fn short_sha256(String, hex_len? : Int) -> String
+
+pub fn short_sha256_bytes(Bytes, hex_len? : Int) -> String
+
+pub fn split_lines(String) -> Array[String]
+
+pub fn utf8_encode(String) -> Bytes
+
+// Errors
+
+// Types and methods
+pub struct BudgetWriter {
+  max_tokens : Int
+  max_line : Int
+  mut used_tokens : Int
+  mut omitted_lines : Int
+  buf : StringBuilder
+}
+pub fn BudgetWriter::finish(Self) -> String
+pub fn BudgetWriter::is_exhausted(Self) -> Bool
+pub fn BudgetWriter::new(max_tokens? : Int, max_line? : Int) -> Self
+pub fn BudgetWriter::push_line(Self, String) -> Bool
+pub fn BudgetWriter::push_meta(Self, String) -> Unit
+pub fn BudgetWriter::record_omitted(Self, count? : Int) -> Unit
+pub fn BudgetWriter::remaining_tokens(Self) -> Int
+
+pub struct StateStore {
+  path : String
+  entries : Map[String, String]
+  valid_target : Bool
+}
+
+// Type aliases
+
+// Traits

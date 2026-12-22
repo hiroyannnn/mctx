@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hiroyannnn/mctx/data"
+
+// Values
+pub fn inspect_data(String, String, DataOptions) -> String
+
+// Errors
+
+// Types and methods
+pub(all) enum DataFormat {
+  Auto
+  Json
+  Jsonl
+  Tsv
+  Csv
+  Toml
+} derive(Eq)
+
+pub(all) struct DataOptions {
+  format : DataFormat
+  schema_only : Bool
+  select_cols : Array[String]
+  where_exprs : Array[String]
+  get_path : String
+  stats_col : String
+  limit : Int
+  tail : Int
+  max_tokens : Int
+  max_line : Int
+}
+pub fn DataOptions::default() -> Self
+
+// Type aliases
+
+// Traits
