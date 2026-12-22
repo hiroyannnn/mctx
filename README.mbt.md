@@ -99,17 +99,23 @@ mctx hash README.md config.toml
 
 ---
 
-## Agent Integration (`AGENTS.md` / Codex Skill)
+## Agent Integration (`AGENTS.md`)
 
-Keep agent instructions under ~85 tokens so breakeven is achieved on the very first command. See [skills/mctx/SKILL.md](skills/mctx/SKILL.md) or paste:
+**Important empirical finding:** Put a compact 4-line hint inline in `AGENTS.md` rather than registering a separate `SKILL.md` file. In live coding-agent A/B tests on a 6-question repo inspection benchmark:
+
+| Setup | Accuracy | Tool Turns | Total Tokens | vs Baseline |
+|---|---:|---:|---:|---:|
+| Baseline (`cat`/`sed`/`grep`/`python3`) | 5/6 (false H2 inside code fence) | 2 | 109,485 | — |
+| `mctx` via separate `SKILL.md` | 6/6 | 3 (+1 turn reading `SKILL.md`) | 153,565 | +40.3% (overhead) |
+| **`mctx` via 4-line `AGENTS.md` inline hint** | **6/6** | **1** | **75,988** | **-30.6%** |
+
+Paste this compact block (~75 tokens) into `AGENTS.md`:
 
 ```markdown
-## Token-efficient reads (`mctx`)
-Prefer `mctx` over raw `cat`/`sed`/`rg`/inline `python3`:
-- Auto: `mctx <file>` (or `mctx md <file> --section <topic>`, `--outline`, `--tables`, `--tasks`)
-- Repeat reads: set `MCTX_STATE="$HOME/.cache/mctx-state.tsv"` (unchanged queries return 1-line `UNCHANGED`; use `--force` to re-read)
-- Data (JSON/JSONL/TSV/CSV/TOML): `mctx data <file> --schema` | `--where k=v --select a,b` | `--stats col` | `--get a.b`
-- Search/Slice: `mctx grep "a|b" [dir]` | `mctx slice <file> 1:80,140:200`
+- If `mctx` is on PATH, prefer it over raw `cat`/`sed`/`rg`/inline `python3` and batch into 1 call whenever possible (no separate skill doc needed):
+  - Markdown: `mctx md <file> --section "A,B"` / `--outline` / `--tables` / `--tasks`
+  - Data (JSON/JSONL/TSV/CSV/TOML): `mctx data <file> --schema` / `--where k=v --select a,b` / `--stats col` / `--get a.b`
+  - Search/Slice/Repeat reads: `mctx grep "a|b" [dir]` / `mctx slice <file> 1:80,140:200` (use `--state "$HOME/.cache/mctx-state.tsv"` or `MCTX_STATE`; `--force` to bypass)
 ```
 
 ---
