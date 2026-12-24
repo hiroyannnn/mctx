@@ -581,6 +581,20 @@ fn run_data(args : Array[String]) -> (Int, String) {
 }
 
 ///|
+fn normalize_ext_arg(raw : String) -> String {
+  if raw.has_prefix("*.") {
+    let chars = raw.to_array()
+    let b = StringBuilder()
+    for k = 1; k < chars.length(); k = k + 1 {
+      b.write_char(chars[k])
+    }
+    b.to_string()
+  } else {
+    raw
+  }
+}
+
+///|
 fn run_grep(args : Array[String]) -> (Int, String) {
   let positional : Array[String] = []
   let mut ignore_case = false
@@ -595,16 +609,17 @@ fn run_grep(args : Array[String]) -> (Int, String) {
   while i < args.length() {
     let a = args[i]
     match a {
+      "-h" | "--help" => return (0, usage_text())
       "-i" | "--ignore-case" => ignore_case = true
       "--all" => include_all = true
       "--files" | "-l" => files_only = true
-      "--ext" | "-e" => {
+      "--ext" | "-e" | "--include" | "--glob" => {
         if i + 1 >= args.length() {
           return (2, "error: --ext requires comma-separated extensions\n")
         }
         i += 1
         for ext in split_csv_arg(args[i]) {
-          extensions.push(ext)
+          extensions.push(normalize_ext_arg(ext))
         }
       }
       "--max-per-file" => {
@@ -639,7 +654,29 @@ fn run_grep(args : Array[String]) -> (Int, String) {
         }
       }
       _ =>
-        if a.has_prefix("-") {
+        if a.has_prefix("--include=") ||
+          a.has_prefix("--glob=") ||
+          a.has_prefix("--ext=") {
+          let chars = a.to_array()
+          let mut eq = -1
+          for k = 0; k < chars.length(); k = k + 1 {
+            if chars[k] == '=' {
+              eq = k
+              break
+            }
+          }
+          if eq >= 0 && eq + 1 < chars.length() {
+            let vb = StringBuilder()
+            for k = eq + 1; k < chars.length(); k = k + 1 {
+              vb.write_char(chars[k])
+            }
+            for ext in split_csv_arg(vb.to_string()) {
+              extensions.push(normalize_ext_arg(ext))
+            }
+          } else {
+            return (2, "error: empty extension filter: \{a}\n")
+          }
+        } else if a.has_prefix("-") {
           return (2, "error: unknown flag for grep: \{a}\n")
         } else {
           positional.push(a)

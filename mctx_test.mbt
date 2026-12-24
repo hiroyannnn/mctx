@@ -132,3 +132,15 @@ test "run_cli hash and unknown subcommand" {
   assert_eq(c2, 2)
   assert_true(out2.contains("unknown subcommand"))
 }
+
+///|
+test "run_cli grep accepts --include=*.md and --help" {
+  let (c1, out1) = @mctx.run_cli(["grep", "--help"])
+  assert_eq(c1, 0)
+  assert_true(out1.contains("mctx grep"))
+  let (c2, out2) = @mctx.run_cli([
+    "grep", "--include=*.md", "Platform Operations Runbook", "fixtures",
+  ])
+  assert_eq(c2, 0)
+  assert_true(out2.contains("runbook.md"))
+}
