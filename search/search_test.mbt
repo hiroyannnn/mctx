@@ -44,3 +44,17 @@ test "grep_paths groups matches by file and clips long lines" {
   assert_true(out.contains("3: omega"))
   assert_true(out.contains("chars]"))
 }
+
+///|
+test "is_sensitive_secret_filename excludes local secrets but allows templates" {
+  assert_true(@search.is_sensitive_secret_filename(".env"))
+  assert_true(@search.is_sensitive_secret_filename(".env.local"))
+  assert_true(@search.is_sensitive_secret_filename(".env.production"))
+  assert_true(@search.is_sensitive_secret_filename("server.key"))
+  assert_true(@search.is_sensitive_secret_filename("ca.pem"))
+  assert_true(@search.is_sensitive_secret_filename("id_ed25519"))
+  assert_true(@search.is_sensitive_secret_filename(".npmrc"))
+  assert_true(!@search.is_sensitive_secret_filename(".env.example"))
+  assert_true(!@search.is_sensitive_secret_filename(".env.sample"))
+  assert_true(!@search.is_sensitive_secret_filename("app.ts"))
+}

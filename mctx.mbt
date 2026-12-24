@@ -1,10 +1,10 @@
 ///|
-pub let version : String = "0.1.0"
+pub let version : String = "0.1.1"
 
 ///|
 pub fn usage_text() -> String {
   let s =
-    #|mctx v0.1.0 - Token-budgeted, single-shot CLI reader for coding agents
+    #|mctx v0.1.1 - Token-budgeted, single-shot CLI reader for coding agents
     #|
     #|Usage:
     #|  mctx <file> [opts]       Auto-dispatch by extension (.md -> md, .json/.jsonl/.tsv/.csv/.toml -> data, else -> slice)

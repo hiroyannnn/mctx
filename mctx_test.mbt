@@ -2,7 +2,7 @@
 test "run_cli version and help" {
   let (c1, out1) = @mctx.run_cli(["version"])
   assert_eq(c1, 0)
-  assert_true(out1.contains("mctx 0.1.0"))
+  assert_true(out1.contains("mctx 0.1.1"))
 
   let (c2, out2) = @mctx.run_cli(["help"])
   assert_eq(c2, 0)

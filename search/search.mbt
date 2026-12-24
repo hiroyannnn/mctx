@@ -75,9 +75,38 @@ fn should_skip_dir(name : String, include_all : Bool) -> Bool {
 }
 
 ///|
+/// Return true for common local secret/key filenames excluded from default `grep`
+/// (since `mctx grep` does not parse `.gitignore`). Pass `--all` to override.
+pub fn is_sensitive_secret_filename(name : String) -> Bool {
+  let low = ascii_lower(name)
+  if low == ".env" || low.has_prefix(".env.") {
+    // Allow common non-secret templates
+    return !(low == ".env.example" ||
+      low == ".env.sample" ||
+      low == ".env.template" ||
+      low == ".env.dist" ||
+      low == ".env.defaults")
+  }
+  low.has_suffix(".pem") ||
+  low.has_suffix(".key") ||
+  low.has_suffix(".p12") ||
+  low.has_suffix(".pfx") ||
+  low == "id_rsa" ||
+  low == "id_ed25519" ||
+  low == "id_ecdsa" ||
+  low == "id_dsa" ||
+  low == ".netrc" ||
+  low == ".npmrc" ||
+  low == ".pypirc"
+}
+
+///|
 fn should_skip_file(name : String, include_all : Bool) -> Bool {
   if include_all {
     return false
+  }
+  if is_sensitive_secret_filename(name) {
+    return true
   }
   let low = ascii_lower(name)
   low == "package-lock.json" ||

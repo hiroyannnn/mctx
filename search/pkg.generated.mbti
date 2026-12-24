@@ -4,6 +4,8 @@ package "hiroyannnn/mctx/search"
 // Values
 pub fn grep_paths(String, Array[String], GrepOptions) -> String
 
+pub fn is_sensitive_secret_filename(String) -> Bool
+
 pub fn parse_ranges(String) -> Array[SliceRange]
 
 pub fn parse_ranges_strict(String) -> Array[SliceRange]?
